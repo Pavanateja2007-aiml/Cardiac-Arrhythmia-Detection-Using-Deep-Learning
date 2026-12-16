@@ -1,0 +1,216 @@
+GPUs: [PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU'), PhysicalDevice(name='/physical_device:GPU:1', device_type='GPU')]
+Model: "functional"
+┏━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━┓
+┃ Layer (type)        ┃ Output Shape      ┃    Param # ┃ Connected to      ┃
+┡━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━┩
+│ input_layer         │ (None, 187, 1)    │          0 │ -                 │
+│ (InputLayer)        │                   │            │                   │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ conv1d (Conv1D)     │ (None, 187, 64)   │        448 │ input_layer[0][0] │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ batch_normalization │ (None, 187, 64)   │        256 │ conv1d[0][0]      │
+│ (BatchNormalizatio… │                   │            │                   │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ activation          │ (None, 187, 64)   │          0 │ batch_normalizat… │
+│ (Activation)        │                   │            │                   │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ max_pooling1d       │ (None, 93, 64)    │          0 │ activation[0][0]  │
+│ (MaxPooling1D)      │                   │            │                   │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ conv1d_1 (Conv1D)   │ (None, 93, 64)    │     28,672 │ max_pooling1d[0]… │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ batch_normalizatio… │ (None, 93, 64)    │        256 │ conv1d_1[0][0]    │
+│ (BatchNormalizatio… │                   │            │                   │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ activation_1        │ (None, 93, 64)    │          0 │ batch_normalizat… │
+│ (Activation)        │                   │            │                   │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ conv1d_2 (Conv1D)   │ (None, 93, 64)    │     28,672 │ activation_1[0][… │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ batch_normalizatio… │ (None, 93, 64)    │        256 │ conv1d_2[0][0]    │
+│ (BatchNormalizatio… │                   │            │                   │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ add (Add)           │ (None, 93, 64)    │          0 │ batch_normalizat… │
+│                     │                   │            │ max_pooling1d[0]… │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ activation_2        │ (None, 93, 64)    │          0 │ add[0][0]         │
+│ (Activation)        │                   │            │                   │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ conv1d_3 (Conv1D)   │ (None, 93, 64)    │     28,672 │ activation_2[0][… │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ batch_normalizatio… │ (None, 93, 64)    │        256 │ conv1d_3[0][0]    │
+│ (BatchNormalizatio… │                   │            │                   │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ activation_3        │ (None, 93, 64)    │          0 │ batch_normalizat… │
+│ (Activation)        │                   │            │                   │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ conv1d_4 (Conv1D)   │ (None, 93, 64)    │     28,672 │ activation_3[0][… │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ batch_normalizatio… │ (None, 93, 64)    │        256 │ conv1d_4[0][0]    │
+│ (BatchNormalizatio… │                   │            │                   │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ add_1 (Add)         │ (None, 93, 64)    │          0 │ batch_normalizat… │
+│                     │                   │            │ activation_2[0][… │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ activation_4        │ (None, 93, 64)    │          0 │ add_1[0][0]       │
+│ (Activation)        │                   │            │                   │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ conv1d_5 (Conv1D)   │ (None, 47, 128)   │     57,344 │ activation_4[0][… │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ batch_normalizatio… │ (None, 47, 128)   │        512 │ conv1d_5[0][0]    │
+│ (BatchNormalizatio… │                   │            │                   │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ activation_5        │ (None, 47, 128)   │          0 │ batch_normalizat… │
+│ (Activation)        │                   │            │                   │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ conv1d_6 (Conv1D)   │ (None, 47, 128)   │    114,688 │ activation_5[0][… │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ conv1d_7 (Conv1D)   │ (None, 47, 128)   │      8,192 │ activation_4[0][… │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ batch_normalizatio… │ (None, 47, 128)   │        512 │ conv1d_6[0][0]    │
+│ (BatchNormalizatio… │                   │            │                   │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ batch_normalizatio… │ (None, 47, 128)   │        512 │ conv1d_7[0][0]    │
+│ (BatchNormalizatio… │                   │            │                   │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ add_2 (Add)         │ (None, 47, 128)   │          0 │ batch_normalizat… │
+│                     │                   │            │ batch_normalizat… │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ activation_6        │ (None, 47, 128)   │          0 │ add_2[0][0]       │
+│ (Activation)        │                   │            │                   │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ conv1d_8 (Conv1D)   │ (None, 47, 128)   │    114,688 │ activation_6[0][… │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ batch_normalizatio… │ (None, 47, 128)   │        512 │ conv1d_8[0][0]    │
+│ (BatchNormalizatio… │                   │            │                   │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ activation_7        │ (None, 47, 128)   │          0 │ batch_normalizat… │
+│ (Activation)        │                   │            │                   │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ conv1d_9 (Conv1D)   │ (None, 47, 128)   │    114,688 │ activation_7[0][… │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ batch_normalizatio… │ (None, 47, 128)   │        512 │ conv1d_9[0][0]    │
+│ (BatchNormalizatio… │                   │            │                   │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ add_3 (Add)         │ (None, 47, 128)   │          0 │ batch_normalizat… │
+│                     │                   │            │ activation_6[0][… │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ activation_8        │ (None, 47, 128)   │          0 │ add_3[0][0]       │
+│ (Activation)        │                   │            │                   │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ conv1d_10 (Conv1D)  │ (None, 24, 256)   │    229,376 │ activation_8[0][… │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ batch_normalizatio… │ (None, 24, 256)   │      1,024 │ conv1d_10[0][0]   │
+│ (BatchNormalizatio… │                   │            │                   │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ activation_9        │ (None, 24, 256)   │          0 │ batch_normalizat… │
+│ (Activation)        │                   │            │                   │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ conv1d_11 (Conv1D)  │ (None, 24, 256)   │    458,752 │ activation_9[0][… │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ conv1d_12 (Conv1D)  │ (None, 24, 256)   │     32,768 │ activation_8[0][… │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ batch_normalizatio… │ (None, 24, 256)   │      1,024 │ conv1d_11[0][0]   │
+│ (BatchNormalizatio… │                   │            │                   │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ batch_normalizatio… │ (None, 24, 256)   │      1,024 │ conv1d_12[0][0]   │
+│ (BatchNormalizatio… │                   │            │                   │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ add_4 (Add)         │ (None, 24, 256)   │          0 │ batch_normalizat… │
+│                     │                   │            │ batch_normalizat… │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ activation_10       │ (None, 24, 256)   │          0 │ add_4[0][0]       │
+│ (Activation)        │                   │            │                   │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ global_average_poo… │ (None, 256)       │          0 │ activation_10[0]… │
+│ (GlobalAveragePool… │                   │            │                   │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ dense (Dense)       │ (None, 128)       │     32,896 │ global_average_p… │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ dropout (Dropout)   │ (None, 128)       │          0 │ dense[0][0]       │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ dense_1 (Dense)     │ (None, 5)         │        645 │ dropout[0][0]     │
+└─────────────────────┴───────────────────┴────────────┴───────────────────┘
+ Total params: 1,286,085 (4.91 MB)
+ Trainable params: 1,282,629 (4.89 MB)
+ Non-trainable params: 3,456 (13.50 KB)
+Epoch 1/60
+291/291 ━━━━━━━━━━━━━━━━━━━━ 41s 76ms/step - accuracy: 0.7671 - loss: 0.4964 - val_accuracy: 0.0651 - val_loss: 7.3730 - learning_rate: 0.0010
+Epoch 2/60
+291/291 ━━━━━━━━━━━━━━━━━━━━ 10s 33ms/step - accuracy: 0.8577 - loss: 0.3270 - val_accuracy: 0.2484 - val_loss: 2.0865 - learning_rate: 0.0010
+Epoch 3/60
+291/291 ━━━━━━━━━━━━━━━━━━━━ 10s 33ms/step - accuracy: 0.8816 - loss: 0.2744 - val_accuracy: 0.8245 - val_loss: 0.6212 - learning_rate: 0.0010
+Epoch 4/60
+291/291 ━━━━━━━━━━━━━━━━━━━━ 10s 33ms/step - accuracy: 0.8975 - loss: 0.2370 - val_accuracy: 0.8734 - val_loss: 0.3882 - learning_rate: 0.0010
+Epoch 5/60
+291/291 ━━━━━━━━━━━━━━━━━━━━ 10s 34ms/step - accuracy: 0.9066 - loss: 0.2039 - val_accuracy: 0.9348 - val_loss: 0.2069 - learning_rate: 0.0010
+Epoch 6/60
+291/291 ━━━━━━━━━━━━━━━━━━━━ 10s 33ms/step - accuracy: 0.9115 - loss: 0.1983 - val_accuracy: 0.9237 - val_loss: 0.2582 - learning_rate: 0.0010
+Epoch 7/60
+291/291 ━━━━━━━━━━━━━━━━━━━━ 10s 33ms/step - accuracy: 0.9230 - loss: 0.1525 - val_accuracy: 0.8753 - val_loss: 0.4158 - learning_rate: 0.0010
+Epoch 8/60
+291/291 ━━━━━━━━━━━━━━━━━━━━ 10s 34ms/step - accuracy: 0.9180 - loss: 0.1555 - val_accuracy: 0.8530 - val_loss: 0.4782 - learning_rate: 0.0010
+Epoch 9/60
+291/291 ━━━━━━━━━━━━━━━━━━━━ 10s 35ms/step - accuracy: 0.9261 - loss: 0.1466 - val_accuracy: 0.9501 - val_loss: 0.1816 - learning_rate: 0.0010
+Epoch 10/60
+291/291 ━━━━━━━━━━━━━━━━━━━━ 10s 35ms/step - accuracy: 0.9282 - loss: 0.1216 - val_accuracy: 0.8955 - val_loss: 0.3090 - learning_rate: 0.0010
+Epoch 11/60
+291/291 ━━━━━━━━━━━━━━━━━━━━ 11s 36ms/step - accuracy: 0.9252 - loss: 0.1345 - val_accuracy: 0.9525 - val_loss: 0.1600 - learning_rate: 0.0010
+Epoch 12/60
+291/291 ━━━━━━━━━━━━━━━━━━━━ 10s 35ms/step - accuracy: 0.9281 - loss: 0.1274 - val_accuracy: 0.9416 - val_loss: 0.1801 - learning_rate: 0.0010
+Epoch 13/60
+291/291 ━━━━━━━━━━━━━━━━━━━━ 10s 34ms/step - accuracy: 0.9389 - loss: 0.1048 - val_accuracy: 0.8806 - val_loss: 0.3810 - learning_rate: 0.0010
+Epoch 14/60
+291/291 ━━━━━━━━━━━━━━━━━━━━ 10s 34ms/step - accuracy: 0.9423 - loss: 0.0974 - val_accuracy: 0.9681 - val_loss: 0.1285 - learning_rate: 0.0010
+Epoch 15/60
+291/291 ━━━━━━━━━━━━━━━━━━━━ 10s 34ms/step - accuracy: 0.9377 - loss: 0.0998 - val_accuracy: 0.9642 - val_loss: 0.1298 - learning_rate: 0.0010
+Epoch 16/60
+291/291 ━━━━━━━━━━━━━━━━━━━━ 10s 34ms/step - accuracy: 0.9411 - loss: 0.0953 - val_accuracy: 0.9286 - val_loss: 0.2297 - learning_rate: 0.0010
+Epoch 17/60
+291/291 ━━━━━━━━━━━━━━━━━━━━ 10s 35ms/step - accuracy: 0.9481 - loss: 0.0829 - val_accuracy: 0.9621 - val_loss: 0.1343 - learning_rate: 0.0010
+Epoch 18/60
+291/291 ━━━━━━━━━━━━━━━━━━━━ 10s 36ms/step - accuracy: 0.9505 - loss: 0.0758 - val_accuracy: 0.9718 - val_loss: 0.0926 - learning_rate: 0.0010
+Epoch 19/60
+291/291 ━━━━━━━━━━━━━━━━━━━━ 10s 35ms/step - accuracy: 0.9584 - loss: 0.0602 - val_accuracy: 0.9600 - val_loss: 0.1437 - learning_rate: 0.0010
+Epoch 20/60
+291/291 ━━━━━━━━━━━━━━━━━━━━ 10s 34ms/step - accuracy: 0.9527 - loss: 0.0716 - val_accuracy: 0.9513 - val_loss: 0.1953 - learning_rate: 0.0010
+Epoch 21/60
+291/291 ━━━━━━━━━━━━━━━━━━━━ 10s 34ms/step - accuracy: 0.9478 - loss: 0.0763 - val_accuracy: 0.9376 - val_loss: 0.1907 - learning_rate: 0.0010
+Epoch 22/60
+291/291 ━━━━━━━━━━━━━━━━━━━━ 10s 34ms/step - accuracy: 0.9638 - loss: 0.0533 - val_accuracy: 0.9654 - val_loss: 0.1201 - learning_rate: 0.0010
+Epoch 23/60
+291/291 ━━━━━━━━━━━━━━━━━━━━ 10s 35ms/step - accuracy: 0.9765 - loss: 0.0345 - val_accuracy: 0.9805 - val_loss: 0.0775 - learning_rate: 5.0000e-04
+Epoch 24/60
+291/291 ━━━━━━━━━━━━━━━━━━━━ 10s 34ms/step - accuracy: 0.9734 - loss: 0.0420 - val_accuracy: 0.9571 - val_loss: 0.1678 - learning_rate: 5.0000e-04
+Epoch 25/60
+291/291 ━━━━━━━━━━━━━━━━━━━━ 10s 34ms/step - accuracy: 0.9820 - loss: 0.0273 - val_accuracy: 0.9786 - val_loss: 0.0942 - learning_rate: 5.0000e-04
+Epoch 26/60
+291/291 ━━━━━━━━━━━━━━━━━━━━ 10s 35ms/step - accuracy: 0.9828 - loss: 0.0252 - val_accuracy: 0.9742 - val_loss: 0.1103 - learning_rate: 5.0000e-04
+Epoch 27/60
+291/291 ━━━━━━━━━━━━━━━━━━━━ 10s 34ms/step - accuracy: 0.9825 - loss: 0.0289 - val_accuracy: 0.9717 - val_loss: 0.1115 - learning_rate: 5.0000e-04
+Epoch 28/60
+291/291 ━━━━━━━━━━━━━━━━━━━━ 10s 34ms/step - accuracy: 0.9853 - loss: 0.0211 - val_accuracy: 0.9807 - val_loss: 0.0893 - learning_rate: 2.5000e-04
+Epoch 29/60
+291/291 ━━━━━━━━━━━━━━━━━━━━ 10s 34ms/step - accuracy: 0.9899 - loss: 0.0148 - val_accuracy: 0.9791 - val_loss: 0.0992 - learning_rate: 2.5000e-04
+Epoch 30/60
+291/291 ━━━━━━━━━━━━━━━━━━━━ 10s 34ms/step - accuracy: 0.9913 - loss: 0.0127 - val_accuracy: 0.9850 - val_loss: 0.0824 - learning_rate: 2.5000e-04
+Epoch 31/60
+291/291 ━━━━━━━━━━━━━━━━━━━━ 10s 34ms/step - accuracy: 0.9908 - loss: 0.0148 - val_accuracy: 0.9852 - val_loss: 0.0820 - learning_rate: 2.5000e-04
+Epoch 32/60
+291/291 ━━━━━━━━━━━━━━━━━━━━ 10s 34ms/step - accuracy: 0.9936 - loss: 0.0102 - val_accuracy: 0.9859 - val_loss: 0.0829 - learning_rate: 1.2500e-04
+Epoch 33/60
+291/291 ━━━━━━━━━━━━━━━━━━━━ 10s 34ms/step - accuracy: 0.9955 - loss: 0.0082 - val_accuracy: 0.9874 - val_loss: 0.0817 - learning_rate: 1.2500e-04
+
+86/86 ━━━━━━━━━━━━━━━━━━━━ 3s 28ms/step
+
+
+
+{
+    "accuracy": 0.979123840847837,
+    "macro_precision": 0.8627875937035844,
+    "macro_recall": 0.9361926289177493,
+    "macro_f1": 0.8909167245755203,
+    "macro_roc_auc": 0.9942231278771926,
+    "training_time_seconds": 360.25
+}
+add Codeadd Markdown

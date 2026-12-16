@@ -1,0 +1,110 @@
+TensorFlow: 2.21.0
+GPUs: [PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU'), PhysicalDevice(name='/physical_device:GPU:1', device_type='GPU')]
+Model: "functional_2"
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┓
+┃ Layer (type)                    ┃ Output Shape           ┃       Param # ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━┩
+│ input_layer_2 (InputLayer)      │ (None, 187, 1)         │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ conv1d_6 (Conv1D)               │ (None, 187, 64)        │           512 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ batch_normalization_4           │ (None, 187, 64)        │           256 │
+│ (BatchNormalization)            │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ activation_4 (Activation)       │ (None, 187, 64)        │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ max_pooling1d_4 (MaxPooling1D)  │ (None, 93, 64)         │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ conv1d_7 (Conv1D)               │ (None, 93, 128)        │        41,088 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ batch_normalization_5           │ (None, 93, 128)        │           512 │
+│ (BatchNormalization)            │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ activation_5 (Activation)       │ (None, 93, 128)        │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ max_pooling1d_5 (MaxPooling1D)  │ (None, 46, 128)        │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ conv1d_8 (Conv1D)               │ (None, 46, 256)        │        98,560 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ global_average_pooling1d_2      │ (None, 256)            │             0 │
+│ (GlobalAveragePooling1D)        │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense_4 (Dense)                 │ (None, 128)            │        32,896 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dropout_2 (Dropout)             │ (None, 128)            │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense_5 (Dense)                 │ (None, 5)              │           645 │
+└─────────────────────────────────┴────────────────────────┴───────────────┘
+ Total params: 174,469 (681.52 KB)
+ Trainable params: 174,085 (680.02 KB)
+ Non-trainable params: 384 (1.50 KB)
+Epoch 1/60
+291/291 ━━━━━━━━━━━━━━━━━━━━ 13s 26ms/step - accuracy: 0.5166 - loss: 0.8393 - val_accuracy: 0.0661 - val_loss: 3.8042 - learning_rate: 0.0010
+Epoch 2/60
+291/291 ━━━━━━━━━━━━━━━━━━━━ 4s 13ms/step - accuracy: 0.7474 - loss: 0.5153 - val_accuracy: 0.4766 - val_loss: 1.0138 - learning_rate: 0.0010
+Epoch 3/60
+291/291 ━━━━━━━━━━━━━━━━━━━━ 4s 13ms/step - accuracy: 0.8147 - loss: 0.4193 - val_accuracy: 0.9510 - val_loss: 0.2414 - learning_rate: 0.0010
+Epoch 4/60
+291/291 ━━━━━━━━━━━━━━━━━━━━ 4s 13ms/step - accuracy: 0.8342 - loss: 0.3799 - val_accuracy: 0.8620 - val_loss: 0.4377 - learning_rate: 0.0010
+Epoch 5/60
+291/291 ━━━━━━━━━━━━━━━━━━━━ 4s 13ms/step - accuracy: 0.8487 - loss: 0.3621 - val_accuracy: 0.8791 - val_loss: 0.4208 - learning_rate: 0.0010
+Epoch 6/60
+291/291 ━━━━━━━━━━━━━━━━━━━━ 4s 13ms/step - accuracy: 0.8474 - loss: 0.3399 - val_accuracy: 0.8479 - val_loss: 0.4520 - learning_rate: 0.0010
+Epoch 7/60
+291/291 ━━━━━━━━━━━━━━━━━━━━ 4s 13ms/step - accuracy: 0.8596 - loss: 0.3103 - val_accuracy: 0.9091 - val_loss: 0.3521 - learning_rate: 0.0010
+Epoch 8/60
+291/291 ━━━━━━━━━━━━━━━━━━━━ 4s 13ms/step - accuracy: 0.8631 - loss: 0.3048 - val_accuracy: 0.9348 - val_loss: 0.2651 - learning_rate: 0.0010
+Epoch 9/60
+291/291 ━━━━━━━━━━━━━━━━━━━━ 4s 13ms/step - accuracy: 0.8680 - loss: 0.2880 - val_accuracy: 0.9200 - val_loss: 0.2889 - learning_rate: 0.0010
+Epoch 10/60
+291/291 ━━━━━━━━━━━━━━━━━━━━ 4s 13ms/step - accuracy: 0.8760 - loss: 0.2715 - val_accuracy: 0.9459 - val_loss: 0.2226 - learning_rate: 0.0010
+Epoch 11/60
+291/291 ━━━━━━━━━━━━━━━━━━━━ 4s 13ms/step - accuracy: 0.8741 - loss: 0.2656 - val_accuracy: 0.9023 - val_loss: 0.3195 - learning_rate: 0.0010
+Epoch 12/60
+291/291 ━━━━━━━━━━━━━━━━━━━━ 4s 13ms/step - accuracy: 0.8756 - loss: 0.2591 - val_accuracy: 0.9015 - val_loss: 0.3329 - learning_rate: 0.0010
+Epoch 13/60
+291/291 ━━━━━━━━━━━━━━━━━━━━ 4s 13ms/step - accuracy: 0.8833 - loss: 0.2474 - val_accuracy: 0.9067 - val_loss: 0.3239 - learning_rate: 0.0010
+Epoch 14/60
+291/291 ━━━━━━━━━━━━━━━━━━━━ 4s 13ms/step - accuracy: 0.8892 - loss: 0.2371 - val_accuracy: 0.9437 - val_loss: 0.2102 - learning_rate: 0.0010
+Epoch 15/60
+291/291 ━━━━━━━━━━━━━━━━━━━━ 4s 12ms/step - accuracy: 0.8891 - loss: 0.2264 - val_accuracy: 0.8385 - val_loss: 0.4748 - learning_rate: 0.0010
+Epoch 16/60
+291/291 ━━━━━━━━━━━━━━━━━━━━ 4s 12ms/step - accuracy: 0.8949 - loss: 0.2163 - val_accuracy: 0.8984 - val_loss: 0.2918 - learning_rate: 0.0010
+Epoch 17/60
+291/291 ━━━━━━━━━━━━━━━━━━━━ 4s 12ms/step - accuracy: 0.8940 - loss: 0.2144 - val_accuracy: 0.9395 - val_loss: 0.2093 - learning_rate: 0.0010
+Epoch 18/60
+291/291 ━━━━━━━━━━━━━━━━━━━━ 4s 12ms/step - accuracy: 0.8997 - loss: 0.2020 - val_accuracy: 0.8751 - val_loss: 0.3408 - learning_rate: 0.0010
+Epoch 19/60
+291/291 ━━━━━━━━━━━━━━━━━━━━ 4s 12ms/step - accuracy: 0.8989 - loss: 0.2011 - val_accuracy: 0.9104 - val_loss: 0.2375 - learning_rate: 0.0010
+Epoch 20/60
+291/291 ━━━━━━━━━━━━━━━━━━━━ 4s 12ms/step - accuracy: 0.8985 - loss: 0.1959 - val_accuracy: 0.8902 - val_loss: 0.3138 - learning_rate: 0.0010
+Epoch 21/60
+291/291 ━━━━━━━━━━━━━━━━━━━━ 4s 12ms/step - accuracy: 0.9003 - loss: 0.1928 - val_accuracy: 0.9216 - val_loss: 0.2515 - learning_rate: 0.0010
+Epoch 22/60
+291/291 ━━━━━━━━━━━━━━━━━━━━ 4s 12ms/step - accuracy: 0.9070 - loss: 0.1771 - val_accuracy: 0.8956 - val_loss: 0.2496 - learning_rate: 0.0010
+Epoch 23/60
+291/291 ━━━━━━━━━━━━━━━━━━━━ 4s 12ms/step - accuracy: 0.9089 - loss: 0.1736 - val_accuracy: 0.8466 - val_loss: 0.3715 - learning_rate: 0.0010
+Epoch 24/60
+291/291 ━━━━━━━━━━━━━━━━━━━━ 4s 12ms/step - accuracy: 0.9066 - loss: 0.1727 - val_accuracy: 0.9227 - val_loss: 0.2174 - learning_rate: 0.0010
+Epoch 25/60
+291/291 ━━━━━━━━━━━━━━━━━━━━ 4s 12ms/step - accuracy: 0.9181 - loss: 0.1533 - val_accuracy: 0.8351 - val_loss: 0.4489 - learning_rate: 5.0000e-04
+Epoch 26/60
+291/291 ━━━━━━━━━━━━━━━━━━━━ 4s 12ms/step - accuracy: 0.9170 - loss: 0.1464 - val_accuracy: 0.9288 - val_loss: 0.2265 - learning_rate: 5.0000e-04
+Epoch 27/60
+291/291 ━━━━━━━━━━━━━━━━━━━━ 4s 12ms/step - accuracy: 0.9238 - loss: 0.1358 - val_accuracy: 0.9045 - val_loss: 0.2911 - learning_rate: 5.0000e-04
+
+86/86 ━━━━━━━━━━━━━━━━━━━━ 1s 9ms/step
+
+
+
+
+TEST RESULTS
+{
+    "accuracy": 0.9345393083915764,
+    "macro_precision": 0.7058906422390077,
+    "macro_recall": 0.8996171860126884,
+    "macro_f1": 0.7671540599107749,
+    "macro_roc_auc": 0.9833780820694458,
+    "training_time_seconds": 108.45,
+    "test_samples": 21891
+}
